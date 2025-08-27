@@ -1,0 +1,15 @@
+# Allow directory listing
+Options +Indexes
+
+# Fancy directory listing style
+IndexOptions FancyIndexing NameWidth=* DescriptionWidth=*
+
+# Allow access to all files
+<FilesMatch ".*">
+    Require all granted
+</FilesMatch>
+
+# Optional: prevent script execution (security)
+<FilesMatch "\.(php|pl|py|cgi)$">
+    Require all denied
+</FilesMatch>
